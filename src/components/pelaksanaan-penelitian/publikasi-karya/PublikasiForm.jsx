@@ -331,9 +331,9 @@ export default function PublikasiForm({ role, mode = "create" }) {
     }
 
     try {
-      const created = create(buildPayload(), user);
+      create(buildPayload(), user);
       toast.success("Data publikasi karya berhasil diajukan.");
-      navigate(`${base}/detail/${created.id}`);
+      navigate(base);
     } catch (err) {
       toast.error(err.message || "Gagal menyimpan publikasi karya.");
     }
@@ -346,7 +346,7 @@ export default function PublikasiForm({ role, mode = "create" }) {
         "Revisi publikasi karya berhasil disimpan dan dikirim ulang ke Reviewer."
       );
       setConfirmReviseOpen(false);
-      navigate(`${base}/detail/${id}`);
+      navigate(base);
     } catch (err) {
       toast.error(err.message || "Gagal menyimpan perbaikan.");
       setConfirmReviseOpen(false);
@@ -358,7 +358,7 @@ export default function PublikasiForm({ role, mode = "create" }) {
       update(id, buildPayload(), user);
       toast.success("Perubahan data publikasi karya berhasil disimpan.");
       setConfirmEditOpen(false);
-      navigate(`${base}/detail/${id}`);
+      navigate(base);
     } catch (err) {
       toast.error(err.message || "Gagal menyimpan perubahan.");
       setConfirmEditOpen(false);

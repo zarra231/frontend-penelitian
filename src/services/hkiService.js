@@ -11,7 +11,7 @@ function createSeedHki() {
       pengirim_nama: "Fitrah Satrya Fajar Kusumah, M.Kom.",
       kategori_hki: "Hak Cipta",
       jenis_hki: "Hak Cipta",
-      kategori_capaian: "Luaran Tambahan",
+      kategori_capaian: "HKI",
       penelitian_terkait_id: "pnl-2025-002",
       penelitian_terkait_judul:
         "Pengembangan Sistem Pendukung Keputusan Penentuan Penerima Beasiswa Tahfidz UIKA Bogor",
@@ -87,7 +87,7 @@ function createSeedHki() {
       pengirim_nama: "Zahra Aulia",
       kategori_hki: "Hak Cipta",
       jenis_hki: "Hak Cipta",
-      kategori_capaian: "Luaran Tambahan",
+      kategori_capaian: "HKI",
       penelitian_terkait_id: "",
       penelitian_terkait_judul: "",
       judul_hki:
@@ -154,7 +154,7 @@ function createSeedHki() {
       pengirim_nama: "Fitrah Satrya Fajar Kusumah, M.Kom.",
       kategori_hki: "Paten Sederhana",
       jenis_hki: "Paten Sederhana",
-      kategori_capaian: "Luaran Tambahan",
+      kategori_capaian: "HKI",
       penelitian_terkait_id: "pnl-2026-001",
       penelitian_terkait_judul:
         "Implementasi Arsitektur Micro-Frontend dan Audit Mutu Berbasis AI untuk Sistem Informasi Akademik UIKA",
@@ -243,7 +243,7 @@ function readStore() {
       let nextRec = rec;
       if (!nextRec?.kategori_capaian) {
         changed = true;
-        nextRec = { ...nextRec, kategori_capaian: "Luaran Tambahan" };
+        nextRec = { ...nextRec, kategori_capaian: "HKI" };
       }
       if (Array.isArray(nextRec?.dokumen)) {
         const nextDocs = nextRec.dokumen.map((d) => {

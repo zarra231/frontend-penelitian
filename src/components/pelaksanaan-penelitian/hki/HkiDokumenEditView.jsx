@@ -63,7 +63,7 @@ export default function HkiDokumenEditView({ role }) {
         "Dokumen HKI berhasil disimpan dan dikirim ulang untuk diproses."
       );
       setConfirmSaveOpen(false);
-      navigate(`${base}/detail/${id}`);
+      navigate(base);
     } catch (err) {
       toast.error(err.message || "Gagal memperbarui dokumen HKI.");
       setConfirmSaveOpen(false);

@@ -63,7 +63,7 @@ export default function PublikasiDokumenEditView({ role }) {
         "Dokumen publikasi berhasil disimpan dan dikirim ulang untuk diproses."
       );
       setConfirmSaveOpen(false);
-      navigate(`${base}/detail/${id}`);
+      navigate(base);
     } catch (err) {
       toast.error(err.message || "Gagal memperbarui dokumen.");
       setConfirmSaveOpen(false);

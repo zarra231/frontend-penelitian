@@ -176,9 +176,9 @@ export default function PenelitianForm({ role, mode = "create" }) {
     }
 
     try {
-      const created = create(buildPayload(), user);
+      create(buildPayload(), user);
       toast.success("Usulan penelitian berhasil diajukan ke LPPM.");
-      navigate(`${base}/detail/${created.id}`);
+      navigate(base);
     } catch (err) {
       toast.error(err.message || "Gagal menyimpan usulan penelitian.");
     }
@@ -191,7 +191,7 @@ export default function PenelitianForm({ role, mode = "create" }) {
         "Perbaikan penelitian berhasil disimpan dan dikirim ulang untuk verifikasi."
       );
       setConfirmReviseOpen(false);
-      navigate(`${base}/detail/${id}`);
+      navigate(base);
     } catch (err) {
       toast.error(err.message || "Gagal menyimpan perbaikan.");
       setConfirmReviseOpen(false);
@@ -203,7 +203,7 @@ export default function PenelitianForm({ role, mode = "create" }) {
       update(id, buildPayload(), user);
       toast.success("Perubahan data penelitian berhasil disimpan.");
       setConfirmEditOpen(false);
-      navigate(`${base}/detail/${id}`);
+      navigate(base);
     } catch (err) {
       toast.error(err.message || "Gagal menyimpan perubahan.");
       setConfirmEditOpen(false);

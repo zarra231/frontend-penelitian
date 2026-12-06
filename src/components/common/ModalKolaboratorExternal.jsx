@@ -81,8 +81,8 @@ export default function ModalKolaboratorExternal({
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+    e?.preventDefault?.();
+    e?.stopPropagation?.();
 
     if (!form.nama?.trim()) {
       toast.error("Nama lengkap wajib diisi.");
@@ -158,19 +158,24 @@ export default function ModalKolaboratorExternal({
             Batal
           </Button>
           <Button
-            type="submit"
-            form="formKolaboratorExternal"
+            type="button"
             variant="softPrimary"
             icon={UserPlus}
+            onClick={handleSubmit}
           >
             Simpan
           </Button>
         </>
       }
     >
-      <form
-        id="formKolaboratorExternal"
-        onSubmit={handleSubmit}
+      <div
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && e.target?.tagName === "INPUT") {
+            e.preventDefault();
+            e.stopPropagation();
+            handleSubmit(e);
+          }
+        }}
         className="space-y-6"
       >
         {conflict && (
@@ -439,7 +444,7 @@ export default function ModalKolaboratorExternal({
             </div>
           </div>
         </div>
-      </form>
+      </div>
     </Modal>
   );
 }

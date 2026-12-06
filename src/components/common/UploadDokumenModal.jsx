@@ -109,8 +109,8 @@ export function UploadDokumenDialog({ open, onClose, onAdd }) {
   };
 
   const handleAddDocument = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+    e?.preventDefault?.();
+    e?.stopPropagation?.();
     const trimmedUrl = externalUrl.trim();
 
     if (!selectedFile && !trimmedUrl) {
@@ -125,6 +125,11 @@ export function UploadDokumenDialog({ open, onClose, onAdd }) {
       return;
     }
 
+    if (!String(jenisDokumen || "").trim()) {
+      toast.error("Jenis Dokumen wajib dipilih.");
+      return;
+    }
+
     if (!namaDok.trim()) {
       toast.error("Nama Dokumen wajib diisi.");
       return;
@@ -135,7 +140,7 @@ export function UploadDokumenDialog({ open, onClose, onAdd }) {
 
     const newDoc = {
       id: `dok-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      jenis_dokumen: jenisDokumen || "",
+      jenis_dokumen: String(jenisDokumen).trim(),
       nama_dok: finalNama,
       keterangan: keterangan.trim(),
       source_type: hasFile ? "file" : "link",
@@ -167,19 +172,24 @@ export function UploadDokumenDialog({ open, onClose, onAdd }) {
             Batal
           </Button>
           <Button
-            type="submit"
-            form="uploadDokumenForm"
+            type="button"
             variant="softPrimary"
             icon={Upload}
+            onClick={handleAddDocument}
           >
             Tambahkan Dokumen
           </Button>
         </>
       }
     >
-      <form
-        id="uploadDokumenForm"
-        onSubmit={handleAddDocument}
+      <div
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && e.target?.tagName === "INPUT") {
+            e.preventDefault();
+            e.stopPropagation();
+            handleAddDocument(e);
+          }
+        }}
         className="space-y-4"
       >
         <FormField label="File" htmlFor="pdfUploadInput">
@@ -207,7 +217,7 @@ export function UploadDokumenDialog({ open, onClose, onAdd }) {
           )}
         </FormField>
 
-        <FormField label="Jenis Dokumen">
+        <FormField label="Jenis Dokumen" required>
           <Combobox
             inlineSearch
             allowClear
@@ -248,7 +258,7 @@ export function UploadDokumenDialog({ open, onClose, onAdd }) {
             placeholder="https://..."
           />
         </FormField>
-      </form>
+      </div>
     </Modal>
   );
 }

@@ -69,7 +69,7 @@ export default function HkiForm({ role, mode = "create" }) {
 
   const [form, setForm] = useState({
     jenis_hki: "",
-    kategori_capaian: "Luaran Tambahan",
+    kategori_capaian: "HKI",
     penelitian_terkait_id: "",
     penelitian_terkait_judul: "",
     judul_hki: "",
@@ -125,7 +125,7 @@ export default function HkiForm({ role, mode = "create" }) {
       .filter((item) => item && item.aktif !== false && item.nama)
       .map((item) => String(item.nama).trim());
 
-    const unique = Array.from(new Set(names));
+    const unique = Array.from(new Set(["HKI", ...names]));
     if (form.kategori_capaian && !unique.includes(form.kategori_capaian)) {
       unique.unshift(form.kategori_capaian);
     }
@@ -153,7 +153,7 @@ export default function HkiForm({ role, mode = "create" }) {
     setExistingRecord(record);
     setForm({
       jenis_hki: resolveJenisHkiValue(record.jenis_hki, masterJenisOptions),
-      kategori_capaian: record.kategori_capaian || "Luaran Tambahan",
+      kategori_capaian: record.kategori_capaian || "HKI",
       penelitian_terkait_id: record.penelitian_terkait_id || "",
       penelitian_terkait_judul: record.penelitian_terkait_judul || "",
       judul_hki: record.judul_hki || "",
@@ -265,9 +265,9 @@ export default function HkiForm({ role, mode = "create" }) {
     }
 
     try {
-      const created = create(buildPayload(), user);
+      create(buildPayload(), user);
       toast.success("Data HKI berhasil diajukan ke LPPM.");
-      navigate(`${base}/detail/${created.id}`);
+      navigate(base);
     } catch (err) {
       toast.error(err.message || "Gagal menyimpan data HKI.");
     }
@@ -280,7 +280,7 @@ export default function HkiForm({ role, mode = "create" }) {
         "Perbaikan HKI berhasil disimpan dan dikirim ulang ke Reviewer."
       );
       setConfirmReviseOpen(false);
-      navigate(`${base}/detail/${id}`);
+      navigate(base);
     } catch (err) {
       toast.error(err.message || "Gagal menyimpan perbaikan HKI.");
       setConfirmReviseOpen(false);
@@ -292,7 +292,7 @@ export default function HkiForm({ role, mode = "create" }) {
       update(id, buildPayload(), user);
       toast.success("Perubahan data HKI berhasil disimpan.");
       setConfirmEditOpen(false);
-      navigate(`${base}/detail/${id}`);
+      navigate(base);
     } catch (err) {
       toast.error(err.message || "Gagal menyimpan perubahan HKI.");
       setConfirmEditOpen(false);
