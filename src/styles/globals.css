@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --uika-navy: #0F2A56;
+  --uika-navy-dark: #0A1D3D;
+  --uika-royal: #1D4ED8;
+  --uika-royal-dark: #1E40AF;
+  --uika-gold: #D4A24C;
+  --uika-canvas: #F0F5FC;
+  --uika-soft-blue: #EBF2FC;
+  --uika-border: #D6E3F3;
+  --uika-input-border: #CBD5E1;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F0F5FC;
+    color: #0F172A;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .uika-card {
+    @apply rounded-2xl border border-borderSoft bg-white shadow-card;
+  }
+
+  .uika-table-thead {
+    background-color: #EBF2FC;
+  }
+
+  .uika-input {
+    @apply w-full rounded-xl border border-inputBorder bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+  }
+
+  .uika-select {
+    @apply w-full rounded-xl border border-inputBorder bg-white px-3 py-2 text-sm text-slate-900 transition-colors focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+  }
+
+  .uika-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-royal px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-royal-dark focus:outline-none focus:ring-2 focus:ring-royal/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .uika-btn-cancel {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-warning px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-warning-dark focus:outline-none focus:ring-2 focus:ring-warning/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .uika-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-borderSoft bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-royal/40 hover:bg-softBlue focus:outline-none focus:ring-2 focus:ring-royal/15 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

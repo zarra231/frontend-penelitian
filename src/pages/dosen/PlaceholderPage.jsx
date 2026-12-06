@@ -1,0 +1,12 @@
+import ModulePlaceholder from "../../components/common/ModulePlaceholder";
+
+export default function DosenPlaceholderPage({ title, subtitle, phaseLabel, notes }) {
+  return (
+    <ModulePlaceholder
+      title={title}
+      subtitle={subtitle}
+      phaseLabel={phaseLabel}
+      notes={notes}
+    />
+  );
+}
