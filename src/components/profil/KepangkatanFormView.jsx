@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Save } from "lucide-react";
+import { Save } from "lucide-react";
 import PageHeader from "../layout/PageHeader";
 import Card from "../common/Card";
 import Button from "../common/Button";
@@ -155,15 +155,6 @@ export default function KepangkatanFormView({ mode = "create" }) {
       <PageHeader
         title={isEdit ? "Edit Riwayat Kepangkatan" : "Tambah Riwayat Kepangkatan"}
         subtitle="Lengkapi rincian Surat Keputusan (SK) penetapan pangkat/golongan dosen"
-        actions={
-          <Button
-            variant="outline"
-            icon={ArrowLeft}
-            onClick={() => navigate(backPath)}
-          >
-            Kembali
-          </Button>
-        }
       />
 
       <Card title="Formulir Riwayat Kepangkatan">
@@ -280,16 +271,16 @@ export default function KepangkatanFormView({ mode = "create" }) {
             />
           </FormField>
 
-          <div className="flex items-center gap-3 border-t border-borderMuted pt-4">
-            <Button type="submit" variant="primary" icon={Save}>
-              {isEdit ? "Simpan Perubahan" : "Simpan Kepangkatan"}
-            </Button>
+          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-borderMuted pt-4">
             <Button
               type="button"
               variant="cancel"
               onClick={() => navigate(backPath)}
             >
               Batal
+            </Button>
+            <Button type="submit" variant="primary" icon={Save}>
+              {isEdit ? "Simpan Perubahan" : "Simpan Kepangkatan"}
             </Button>
           </div>
         </form>

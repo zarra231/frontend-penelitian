@@ -48,20 +48,11 @@ export default function JabfungDetailView() {
         title="Detail Jabatan Fungsional"
         subtitle={`${item.jabatan_fungsional} — Angka Kredit ${item.angka_kredit}`}
         actions={
-          <>
-            <Button
-              variant="outline"
-              icon={ArrowLeft}
-              onClick={() => navigate(backPath)}
-            >
-              Kembali
+          <Link to={`/dosen/profil/jabatan-fungsional/edit/${item.id}`}>
+            <Button variant="primary" icon={Pencil}>
+              Edit Data
             </Button>
-            <Link to={`/dosen/profil/jabatan-fungsional/edit/${item.id}`}>
-              <Button variant="primary" icon={Pencil}>
-                Edit Data
-              </Button>
-            </Link>
-          </>
+          </Link>
         }
       />
 

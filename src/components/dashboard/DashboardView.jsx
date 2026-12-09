@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Clock,
+  Eye,
   FileText,
   FlaskConical,
   ShieldCheck,
@@ -107,14 +108,14 @@ function getDashboardSummary(role, user) {
         tone: "orange",
       },
       {
-        label: "Disetujui (Diterima)",
+        label: "Disetujui",
         value: String(approvedCount),
         sub: `${penelitianList.filter((i) => Number(i.status) === 1).length} Pnl • ${publikasiList.filter((i) => Number(i.status) === 1).length} Pub • ${hkiList.filter((i) => Number(i.status) === 1).length} HKI`,
         icon: CheckCircle2,
         tone: "green",
       },
       {
-        label: "Ditolak / Revisi",
+        label: "Ditolak",
         value: String(needRevisionCount),
         sub: `${penelitianList.filter((i) => Number(i.status) === 2).length} Pnl • ${publikasiList.filter((i) => Number(i.status) === 2).length} Pub • ${hkiList.filter((i) => Number(i.status) === 2).length} HKI`,
         icon: ClipboardCheck,
@@ -154,7 +155,7 @@ function getDashboardSummary(role, user) {
       {
         label: "Dalam Proses",
         value: String(pendingCount),
-        sub: `${needRevisionCount} perlu revisi / ditolak`,
+        sub: `${needRevisionCount} ditolak`,
         icon: Clock,
         tone: "orange",
       },
@@ -219,7 +220,7 @@ function AdminChartsSection({ summary }) {
       badgeClass: "bg-warning-soft text-warning-dark",
     },
     {
-      label: "Ditolak / Revisi",
+      label: "Ditolak",
       count: needRevisionCount,
       barClass: "bg-danger",
       badgeClass: "bg-danger-soft text-danger-dark",
@@ -391,19 +392,19 @@ export default function DashboardView() {
 
   return (
     <div className="space-y-6">
-      {/* Hero Banner Gradasi Biru dengan Outline Gold + Foto Gedung Seamless di Kanan */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#D4A24C]/80 bg-[#0F2A56] shadow-card ring-1 ring-[#D4A24C]/25">
+      {/* Hero Banner Gradasi Biru Cerah Akademik dengan Outline Gold + Foto Gedung Seamless di Kanan */}
+      <section className="relative overflow-hidden rounded-2xl border border-[#D4A24C]/80 bg-[#163F8C] shadow-card ring-1 ring-[#D4A24C]/25">
         {/* Foto Gedung UIKA di sisi kanan dengan alpha fade mask mulus */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-full md:w-[48%] lg:w-[42%]">
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-full md:w-[55%] lg:w-[48%]">
           <img
             src="/images/gedung.jpg"
             alt="Gedung Universitas Ibn Khaldun Bogor"
-            className="h-full w-full object-cover object-center [mask-image:linear-gradient(to_top,rgba(0,0,0,0.65)_0%,transparent_85%)] md:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.45)_38%,rgba(0,0,0,0.92)_100%)]"
+            className="h-full w-full object-cover object-center [mask-image:linear-gradient(to_top,rgba(0,0,0,0.72)_0%,transparent_88%)] md:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.7)_35%,rgba(0,0,0,1)_85%)]"
           />
         </div>
 
-        {/* Overlay Gradasi Biru Menyeluruh (tanpa garis sambungan/patah) */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0F2A56] via-[#1D4ED8]/88 via-60% to-[#1E40AF]/30" />
+        {/* Overlay Gradasi Biru Menyeluruh (teks kiri tetap kontras, gedung kanan tampak jelas) */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#163F8C] from-25% via-[#2563EB]/75 via-55% to-[#3B82F6]/10" />
 
         <div className="relative z-10 px-6 py-6 text-white sm:px-8 sm:py-7">
           <div className="max-w-2xl space-y-3 md:pr-24">
@@ -469,99 +470,101 @@ export default function DashboardView() {
       {/* Grafik Statistik — KHUSUS ADMIN LPPM */}
       {role === ROLES.ADMIN && <AdminChartsSection summary={summary} />}
 
-      {/* Status Kelengkapan Profil & Identitas Pengguna */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <Card
-          title="Status Kelengkapan Profil"
-          subtitle="Sinkronisasi data identitas akademik"
-          className="lg:col-span-2"
-          action={
-            <Link to={`${base}/profil`}>
-              <Button size="sm" variant="outline" icon={ArrowRight}>
-                Buka Profil
-              </Button>
-            </Link>
-          }
-        >
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm text-slate-700">
-                Terisi{" "}
-                <span className="font-mono font-bold text-royal">
-                  {completion.completedCount}/{completion.totalCount}
-                </span>{" "}
-                bagian profil wajib
-              </p>
-              <span className="rounded-full border border-borderSoft bg-softBlue px-3 py-0.5 font-mono text-xs font-semibold text-royal">
-                {completion.percentage}% Lengkap
-              </span>
-            </div>
+      {/* Status Kelengkapan Profil & Identitas Pengguna (Selain Admin) */}
+      {role !== ROLES.ADMIN && (
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <Card
+            title="Status Kelengkapan Profil"
+            subtitle="Sinkronisasi data identitas akademik"
+            className="lg:col-span-2"
+            action={
+              <Link to={`${base}/profil`}>
+                <Button size="sm" variant="outline" icon={ArrowRight}>
+                  Buka Profil
+                </Button>
+              </Link>
+            }
+          >
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm text-slate-700">
+                  Terisi{" "}
+                  <span className="font-mono font-bold text-royal">
+                    {completion.completedCount}/{completion.totalCount}
+                  </span>{" "}
+                  bagian profil wajib
+                </p>
+                <span className="rounded-full border border-borderSoft bg-softBlue px-3 py-0.5 font-mono text-xs font-semibold text-royal">
+                  {completion.percentage}% Lengkap
+                </span>
+              </div>
 
-            <div className="h-2.5 w-full overflow-hidden rounded-full bg-softBlue">
-              <div
-                className="h-full rounded-full bg-royal transition-all duration-300"
-                style={{ width: `${completion.percentage}%` }}
-              />
-            </div>
-
-            <div className="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2">
-              {completion.sections.map((sec) => (
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-softBlue">
                 <div
-                  key={sec.key}
-                  className="flex items-center justify-between rounded-xl border border-borderSoft bg-iceCanvas/60 px-3.5 py-2.5"
-                >
-                  <span className="text-xs font-medium text-slate-800">
-                    {sec.label}
-                  </span>
-                  <span
-                    className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${sec.complete
-                      ? "bg-success-soft text-success-dark"
-                      : "bg-warning-soft text-warning-dark"
-                      }`}
-                  >
-                    {sec.complete ? "Lengkap" : "Perlu Dilengkapi"}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Card>
+                  className="h-full rounded-full bg-royal transition-all duration-300"
+                  style={{ width: `${completion.percentage}%` }}
+                />
+              </div>
 
-        <Card
-          title="Identitas Pengguna Aktif"
-          subtitle="Informasi otorisasi sesi saat ini"
-        >
-          <dl className="space-y-3 text-sm">
-            <div className="flex items-center justify-between border-b border-borderMuted pb-2.5">
-              <dt className="text-xs font-medium text-slate-500">Peran Sistem</dt>
-              <dd className="inline-flex items-center gap-1.5 font-semibold text-royal">
-                <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
-                {getRoleLabel(role)}
-              </dd>
+              <div className="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2">
+                {completion.sections.map((sec) => (
+                  <div
+                    key={sec.key}
+                    className="flex items-center justify-between rounded-xl border border-borderSoft bg-iceCanvas/60 px-3.5 py-2.5"
+                  >
+                    <span className="text-xs font-medium text-slate-800">
+                      {sec.label}
+                    </span>
+                    <span
+                      className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${sec.complete
+                        ? "bg-success-soft text-success-dark"
+                        : "bg-warning-soft text-warning-dark"
+                        }`}
+                    >
+                      {sec.complete ? "Lengkap" : "Perlu Dilengkapi"}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="flex items-center justify-between border-b border-borderMuted pb-2.5">
-              <dt className="text-xs font-medium text-slate-500">
-                {user?.identifierLabel || "Identitas"}
-              </dt>
-              <dd className="font-mono text-xs font-semibold text-slate-900">
-                {user?.identifier}
-              </dd>
-            </div>
-            <div className="flex items-center justify-between border-b border-borderMuted pb-2.5">
-              <dt className="text-xs font-medium text-slate-500">Unit / Prodi</dt>
-              <dd className="text-right text-xs font-medium text-slate-800">
-                {user?.unit}
-              </dd>
-            </div>
-            <div className="flex items-center justify-between">
-              <dt className="text-xs font-medium text-slate-500">Email</dt>
-              <dd className="max-w-[190px] truncate font-mono text-xs text-slate-700">
-                {user?.email}
-              </dd>
-            </div>
-          </dl>
-        </Card>
-      </div>
+          </Card>
+
+          <Card
+            title="Identitas Pengguna Aktif"
+            subtitle="Informasi otorisasi sesi saat ini"
+          >
+            <dl className="space-y-3 text-sm">
+              <div className="flex items-center justify-between border-b border-borderMuted pb-2.5">
+                <dt className="text-xs font-medium text-slate-500">Peran Sistem</dt>
+                <dd className="inline-flex items-center gap-1.5 font-semibold text-royal">
+                  <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
+                  {getRoleLabel(role)}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between border-b border-borderMuted pb-2.5">
+                <dt className="text-xs font-medium text-slate-500">
+                  {user?.identifierLabel || "Identitas"}
+                </dt>
+                <dd className="font-mono text-xs font-semibold text-slate-900">
+                  {user?.identifier}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between border-b border-borderMuted pb-2.5">
+                <dt className="text-xs font-medium text-slate-500">Unit / Prodi</dt>
+                <dd className="text-right text-xs font-medium text-slate-800">
+                  {user?.unit}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between">
+                <dt className="text-xs font-medium text-slate-500">Email</dt>
+                <dd className="max-w-[190px] truncate font-mono text-xs text-slate-700">
+                  {user?.email}
+                </dd>
+              </div>
+            </dl>
+          </Card>
+        </div>
+      )}
 
       {/* Daftar Aktivitas / Antrean Terbaru untuk Reviewer & Admin */}
       {(role === ROLES.REVIEWER || role === ROLES.ADMIN) && (
@@ -575,38 +578,79 @@ export default function DashboardView() {
           action={
             <Link to={`${base}/pelaksanaan-penelitian/penelitian`}>
               <Button size="sm" variant="outline" icon={ArrowRight}>
-                Lihat Antrean
+                {role === ROLES.ADMIN ? "Lihat Monitoring" : "Lihat Antrean"}
               </Button>
             </Link>
           }
         >
-          <div className="divide-y divide-borderMuted">
-            {recentQueue.map((row) => (
-              <div
-                key={row.id}
-                className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md border border-borderSoft bg-softBlue px-2 py-0.5 text-[11px] font-semibold text-royal">
-                      {row.modul_label}
-                    </span>
-                    <Link
-                      to={`${base}/pelaksanaan-penelitian/${row.modul}/detail/${row.id}`}
-                      className="truncate text-sm font-semibold text-slate-900 hover:text-royal hover:underline"
-                    >
-                      {row.judul_tampil}
-                    </Link>
-                  </div>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    Pengaju: {row.pengirim_nama} •{" "}
-                    <span className="font-mono">{row.updated_at}</span>
-                  </p>
-                </div>
-                <StatusBadge status={row.status} />
-              </div>
-            ))}
-          </div>
+          {recentQueue.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-borderSoft bg-iceCanvas/60 px-4 py-8 text-center text-xs text-slate-500">
+              Belum ada aktivitas pengajuan terbaru.
+            </div>
+          ) : (
+            <div className="-mx-5 -mb-5 overflow-x-auto border-t border-borderMuted">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead className="bg-tableHeader text-xs font-bold uppercase tracking-wider text-slate-800">
+                  <tr className="border-b border-borderSoft">
+                    <th className="w-36 whitespace-nowrap px-5 py-3 font-bold">Modul</th>
+                    <th className="px-4 py-3 font-bold">Judul &amp; Pengaju</th>
+                    <th className="w-32 whitespace-nowrap px-4 py-3 font-bold">Diperbarui</th>
+                    <th className="w-28 whitespace-nowrap px-4 py-3 font-bold">Status</th>
+                    <th className="w-20 whitespace-nowrap px-5 py-3 text-left font-bold">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-borderMuted bg-white">
+                  {recentQueue.map((row) => {
+                    const modulBadgeClass =
+                      row.modul === "penelitian"
+                        ? "border-royal/25 bg-softBlue text-royal"
+                        : row.modul === "publikasi-karya"
+                          ? "border-amber-200 bg-amber-50 text-amber-800"
+                          : "border-emerald-200 bg-emerald-50 text-emerald-800";
+
+                    return (
+                      <tr
+                        key={row.id}
+                        className="transition-colors hover:bg-rowHover"
+                      >
+                        <td className="whitespace-nowrap px-5 py-3 align-middle">
+                          <span
+                            className={`inline-flex rounded-md border px-2.5 py-0.5 text-[11px] font-semibold ${modulBadgeClass}`}
+                          >
+                            {row.modul_label}
+                          </span>
+                        </td>
+                        <td className="min-w-[260px] max-w-md px-4 py-3 align-middle">
+                          <p className="line-clamp-1 font-semibold text-slate-900">
+                            {row.judul_tampil}
+                          </p>
+                          <p className="mt-0.5 truncate text-xs text-slate-500">
+                            Pengaju: {row.pengirim_nama}
+                          </p>
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 align-middle font-mono text-xs text-slate-600">
+                          {row.updated_at || "-"}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 align-middle">
+                          <StatusBadge status={row.status} />
+                        </td>
+                        <td className="whitespace-nowrap px-5 py-3 align-middle">
+                          <Link
+                            to={`${base}/pelaksanaan-penelitian/${row.modul}/detail/${row.id}`}
+                            title="Detail"
+                            aria-label="Detail"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-borderSoft bg-white text-slate-700 transition-colors hover:border-royal/40 hover:bg-softBlue hover:text-royal"
+                          >
+                            <Eye className="h-4 w-4" strokeWidth={1.75} />
+                          </Link>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </Card>
       )}
 
@@ -615,18 +659,20 @@ export default function DashboardView() {
         title="Pintasan Modul Pelaksanaan Penelitian"
         subtitle="Akses cepat ke Penelitian, Publikasi Karya, dan HKI"
         action={
-          role === ROLES.ADMIN && (
+          (role === ROLES.ADMIN || role === ROLES.REVIEWER) && (
             <div className="flex items-center gap-2">
-              <Link to="/admin/master-penelitian/kelompok-bidang">
+              <Link to={`${base}/master-penelitian/kelompok-bidang`}>
                 <Button size="sm" variant="outline" icon={FileText}>
                   Master Penelitian
                 </Button>
               </Link>
-              <Link to="/admin/manajemen-sistem/manajemen-pengguna">
-                <Button size="sm" variant="outline" icon={Users}>
-                  Manajemen Pengguna
-                </Button>
-              </Link>
+              {role === ROLES.ADMIN && (
+                <Link to="/admin/manajemen-sistem/manajemen-pengguna">
+                  <Button size="sm" variant="outline" icon={Users}>
+                    Manajemen Pengguna
+                  </Button>
+                </Link>
+              )}
             </div>
           )
         }

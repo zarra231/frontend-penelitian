@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 import PageHeader from "../../layout/PageHeader";
 import Card from "../../common/Card";
 import Button from "../../common/Button";
@@ -82,22 +82,13 @@ export default function PenelitianDetailView({ role, mode = "user" }) {
         title="Detail Pelaksanaan Penelitian"
         subtitle={record.judul_kegiatan}
         actions={
-          <>
-            <Button
-              variant="outline"
-              icon={ArrowLeft}
-              onClick={() => navigate(base)}
-            >
-              Kembali
-            </Button>
-            {isUserMode && perm.canEdit && (
-              <Link to={`${base}/edit/${record.id}`}>
-                <Button variant="primary" icon={Pencil}>
-                  Edit
-                </Button>
-              </Link>
-            )}
-          </>
+          isUserMode && perm.canEdit ? (
+            <Link to={`${base}/edit/${record.id}`}>
+              <Button variant="primary" icon={Pencil}>
+                Edit
+              </Button>
+            </Link>
+          ) : null
         }
       />
 

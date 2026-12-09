@@ -57,67 +57,54 @@ export function getNavigationByRole(role) {
       : []),
   ];
 
+  if (role === ROLES.ADMIN || role === ROLES.REVIEWER) {
+    items.push({
+      id: "master-penelitian",
+      label: "Master Penelitian",
+      icon: "Database",
+      basePath: `${base}/master-penelitian`,
+      children: [
+        {
+          id: "kelompok-bidang",
+          label: "Kelompok Bidang",
+          path: `${base}/master-penelitian/kelompok-bidang`,
+          icon: "Tags",
+        },
+        {
+          id: "skim-kegiatan",
+          label: "Skim Kegiatan",
+          path: `${base}/master-penelitian/skim-kegiatan`,
+          icon: "Layers",
+        },
+        {
+          id: "jenis-dokumen",
+          label: "Jenis Dokumen",
+          path: `${base}/master-penelitian/jenis-dokumen`,
+          icon: "FileText",
+        },
+        {
+          id: "kategori-publikasi",
+          label: "Jenis Publikasi",
+          path: `${base}/master-penelitian/kategori-publikasi`,
+          icon: "BookmarkCheck",
+        },
+        {
+          id: "kategori-hki",
+          label: "Kategori Capaian",
+          path: `${base}/master-penelitian/kategori-hki`,
+          icon: "ShieldCheck",
+        },
+      ],
+    });
+  }
+
   if (role === ROLES.ADMIN) {
-    items.push(
-      {
-        id: "master-penelitian",
-        label: "Master Penelitian",
-        icon: "Database",
-        basePath: "/admin/master-penelitian",
-        children: [
-          {
-            id: "kelompok-bidang",
-            label: "Kelompok Bidang",
-            path: "/admin/master-penelitian/kelompok-bidang",
-            icon: "Tags",
-          },
-          {
-            id: "skim-kegiatan",
-            label: "Skim Kegiatan",
-            path: "/admin/master-penelitian/skim-kegiatan",
-            icon: "Layers",
-          },
-          {
-            id: "jenis-dokumen",
-            label: "Jenis Dokumen",
-            path: "/admin/master-penelitian/jenis-dokumen",
-            icon: "FileText",
-          },
-          {
-            id: "kategori-publikasi",
-            label: "Jenis Publikasi",
-            path: "/admin/master-penelitian/kategori-publikasi",
-            icon: "BookmarkCheck",
-          },
-          {
-            id: "kategori-hki",
-            label: "Kategori Capaian",
-            path: "/admin/master-penelitian/kategori-hki",
-            icon: "ShieldCheck",
-          },
-        ],
-      },
-      {
-        id: "manajemen-sistem",
-        label: "Manajemen Sistem",
-        icon: "SlidersHorizontal",
-        basePath: "/admin/manajemen-sistem",
-        children: [
-          {
-            id: "manajemen-pengguna",
-            label: "Manajemen Pengguna",
-            path: "/admin/manajemen-sistem/manajemen-pengguna",
-            icon: "Users",
-          },
-          {
-            id: "manajemen-modul",
-            label: "Manajemen Modul",
-            path: "/admin/manajemen-sistem/manajemen-modul",
-            icon: "Boxes",
-          },
-        ],
-      }
-    );
+    items.push({
+      id: "manajemen-pengguna",
+      label: "Manajemen Pengguna",
+      path: "/admin/manajemen-sistem/manajemen-pengguna",
+      icon: "Users",
+    });
   }
 
   items.push(
@@ -185,11 +172,10 @@ export const BREADCRUMB_LABELS = {
   "kelompok-bidang": "Kelompok Bidang",
   "skim-kegiatan": "Skim Kegiatan",
   "jenis-dokumen": "Jenis Dokumen",
-  "kategori-publikasi": "Kategori Publikasi",
-  "kategori-hki": "Kategori HKI",
-  "manajemen-sistem": "Manajemen Sistem",
+  "kategori-publikasi": "Jenis Publikasi",
+  "kategori-hki": "Kategori Capaian",
+  "manajemen-sistem": "Manajemen Pengguna",
   "manajemen-pengguna": "Manajemen Pengguna",
-  "manajemen-modul": "Manajemen Modul",
   profil: "Profil",
   edit: "Edit",
   kependudukan: "Kependudukan",

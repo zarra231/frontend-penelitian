@@ -1,36 +1,17 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Download } from "lucide-react";
+import { Download, Eye } from "lucide-react";
 import PageHeader from "../layout/PageHeader";
 import DataTable from "../common/DataTable";
 import Button from "../common/Button";
 import StatusBadge from "../common/StatusBadge";
-import ConfirmModal from "../common/ConfirmModal";
-import { UploadDokumenDialog } from "../common/UploadDokumenModal";
 import { SelectInput } from "../common/FormControls";
 import {
   exportMonitoringCsv,
   getMonitoringByModul,
 } from "../../services/adminService";
-import {
-  remove as removePenelitian,
-  updateDokumen as updateDokumenPenelitian,
-} from "../../services/penelitianService";
-import {
-  remove as removePublikasi,
-  updateDokumen as updateDokumenPublikasi,
-} from "../../services/publikasiService";
-import {
-  remove as removeHki,
-  updateDokumen as updateDokumenHki,
-} from "../../services/hkiService";
-import { getRecordPermissions } from "../../config/permissions";
-import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
-import {
-  formatRupiah,
-  RecordActionButtons,
-} from "../pelaksanaan-penelitian/SharedPanels";
+import { formatRupiah } from "../pelaksanaan-penelitian/SharedPanels";
 
 const MODUL_META = {
   penelitian: {
@@ -61,22 +42,15 @@ function getRecordYear(row, modul) {
 }
 
 export default function AdminMonitoringList({ modul = "penelitian" }) {
-  const { user } = useAuth();
   const toast = useToast();
 
-  const [refreshTick, setRefreshTick] = useState(0);
   const [statusFilter, setStatusFilter] = useState("all");
   const [yearFilter, setYearFilter] = useState("all");
-  const [uploadTarget, setUploadTarget] = useState(null);
-  const [deleteTarget, setDeleteTarget] = useState(null);
 
   const meta = MODUL_META[modul] || MODUL_META.penelitian;
   const base = `/admin/pelaksanaan-penelitian/${modul}`;
 
-  const rows = useMemo(
-    () => getMonitoringByModul(modul),
-    [modul, refreshTick]
-  );
+  const rows = useMemo(() => getMonitoringByModul(modul), [modul]);
 
   const yearOptions = useMemo(() => {
     const years = Array.from(
@@ -103,47 +77,6 @@ export default function AdminMonitoringList({ modul = "penelitian" }) {
   const handleExport = () => {
     exportMonitoringCsv(modul, filteredRows);
     toast.success(`Rekap ${filteredRows.length} data berhasil diekspor ke CSV.`);
-  };
-
-  const handleAddDokumenFromList = (newDoc) => {
-    if (!uploadTarget) return;
-    try {
-      const nextDocs = [...(uploadTarget.dokumen || []), newDoc];
-      if (modul === "penelitian") {
-        updateDokumenPenelitian(uploadTarget.id, nextDocs, user);
-      } else if (modul === "publikasi-karya") {
-        updateDokumenPublikasi(uploadTarget.id, nextDocs, user);
-      } else {
-        updateDokumenHki(uploadTarget.id, nextDocs, user);
-      }
-      if (Number(uploadTarget.status) === 2) {
-        toast.info("Status pengajuan diperbarui kembali menjadi Proses.");
-      }
-      setRefreshTick((t) => t + 1);
-    } catch (err) {
-      toast.error(err.message || "Gagal menambahkan dokumen.");
-    } finally {
-      setUploadTarget(null);
-    }
-  };
-
-  const handleConfirmDelete = () => {
-    if (!deleteTarget) return;
-    try {
-      if (modul === "penelitian") {
-        removePenelitian(deleteTarget.id, user);
-      } else if (modul === "publikasi-karya") {
-        removePublikasi(deleteTarget.id, user);
-      } else {
-        removeHki(deleteTarget.id, user);
-      }
-      toast.success("Data berhasil dihapus.");
-      setRefreshTick((t) => t + 1);
-    } catch (err) {
-      toast.error(err.message || "Gagal menghapus data.");
-    } finally {
-      setDeleteTarget(null);
-    }
   };
 
   const columns = useMemo(() => {
@@ -253,22 +186,23 @@ export default function AdminMonitoringList({ modul = "penelitian" }) {
         header: "Aksi",
         key: "actions",
         searchable: false,
-        headerClassName: "w-44 text-left",
+        headerClassName: "w-24 text-left",
         cellClassName: "text-left whitespace-nowrap",
         render: (row) => (
-          <RecordActionButtons
-            base={base}
-            row={row}
-            perm={getRecordPermissions(row, user)}
-            onAddDokumen={setUploadTarget}
-            onDelete={setDeleteTarget}
-          />
+          <Link
+            to={`${base}/detail/${row.id}`}
+            title="Detail"
+            aria-label="Detail"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-borderSoft bg-white text-slate-700 transition-colors hover:border-royal/40 hover:bg-softBlue hover:text-royal"
+          >
+            <Eye className="h-4 w-4" strokeWidth={1.75} />
+          </Link>
         ),
       }
     );
 
     return baseCols;
-  }, [modul, base, user]);
+  }, [modul, base]);
 
   return (
     <div className="space-y-6">
@@ -319,26 +253,6 @@ export default function AdminMonitoringList({ modul = "penelitian" }) {
             />
           </>
         }
-      />
-
-      <UploadDokumenDialog
-        open={Boolean(uploadTarget)}
-        onClose={() => setUploadTarget(null)}
-        onAdd={handleAddDokumenFromList}
-      />
-
-      <ConfirmModal
-        open={Boolean(deleteTarget)}
-        onClose={() => setDeleteTarget(null)}
-        onConfirm={handleConfirmDelete}
-        tone="danger"
-        title="Hapus Data"
-        confirmLabel="Hapus"
-        message={`Apakah Anda yakin ingin menghapus data "${deleteTarget?.judul_kegiatan ||
-          deleteTarget?.judul_artikel ||
-          deleteTarget?.judul_hki ||
-          ""
-          }"? Tindakan ini tidak dapat dibatalkan.`}
       />
     </div>
   );

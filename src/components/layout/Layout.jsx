@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, Outlet, useNavigate } from "react-router-dom";
 import { Menu } from "lucide-react";
 import Sidebar from "./Sidebar";
+import Breadcrumbs from "./Breadcrumbs";
 import ConfirmModal from "../common/ConfirmModal";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
@@ -115,6 +116,7 @@ export default function Layout() {
 
         {/* Konten Utama */}
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+          <Breadcrumbs />
           <Outlet />
         </main>
 

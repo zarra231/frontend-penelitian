@@ -3,27 +3,39 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --uika-navy: #0F2A56;
-  --uika-navy-dark: #0A1D3D;
-  --uika-royal: #1D4ED8;
-  --uika-royal-dark: #1E40AF;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --uika-navy: #143B82;
+  --uika-navy-dark: #0F2D66;
+  --uika-royal: #2563EB;
+  --uika-royal-dark: #1D4ED8;
   --uika-gold: #D4A24C;
-  --uika-canvas: #F0F5FC;
-  --uika-soft-blue: #EBF2FC;
-  --uika-border: #D6E3F3;
+  --uika-canvas: #F4F8FF;
+  --uika-soft-blue: #EDF4FF;
+  --uika-border: #DCE8FA;
   --uika-input-border: #CBD5E1;
 }
 
 @layer base {
   html,
   body {
-    background-color: #F0F5FC;
+    background-color: #F4F8FF;
     color: #0F172A;
     font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04";
+    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -33,7 +45,7 @@
   }
 
   .uika-table-thead {
-    background-color: #EBF2FC;
+    background-color: #EDF4FF;
   }
 
   .uika-input {
@@ -45,7 +57,7 @@
   }
 
   .uika-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-royal px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-royal-dark focus:outline-none focus:ring-2 focus:ring-royal/30 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-royal to-ocean px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:from-royal-dark hover:to-royal focus:outline-none focus:ring-2 focus:ring-royal/30 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .uika-btn-cancel {

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Save } from "lucide-react";
+import { Save } from "lucide-react";
 import PageHeader from "../../layout/PageHeader";
 import Card from "../../common/Card";
 import Button from "../../common/Button";
@@ -304,15 +304,6 @@ export default function HkiForm({ role, mode = "create" }) {
       <PageHeader
         title={isEdit ? "Revisi Data HKI" : "Tambah Pengajuan HKI"}
         subtitle="Daftarkan sertifikat atau permohonan Hak Cipta, Paten, Karya Seni, maupun Desain"
-        actions={
-          <Button
-            variant="outline"
-            icon={ArrowLeft}
-            onClick={() => navigate(isEdit ? `${base}/detail/${id}` : base)}
-          >
-            Kembali
-          </Button>
-        }
       />
 
       {isEdit && existingRecord?.status === 2 && (

@@ -177,7 +177,7 @@ export default function DataTable({
                 return (
                   <th
                     key={colKey}
-                    className={`whitespace-nowrap px-4 py-3 ${col.headerClassName || ""}`}
+                    className={`whitespace-nowrap px-4 py-3 font-bold ${col.headerClassName || ""}`}
                   >
                     {col.sortable ? (
                       <button

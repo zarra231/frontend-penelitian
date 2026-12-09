@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Save } from "lucide-react";
+import { Save } from "lucide-react";
 import PageHeader from "../../layout/PageHeader";
 import Card from "../../common/Card";
 import Button from "../../common/Button";
@@ -75,15 +75,6 @@ export default function HkiDokumenEditView({ role }) {
       <PageHeader
         title="Kelola Dokumen HKI"
         subtitle={record.judul_hki}
-        actions={
-          <Button
-            variant="outline"
-            icon={ArrowLeft}
-            onClick={() => navigate(`${base}/detail/${id}`)}
-          >
-            Kembali ke Detail
-          </Button>
-        }
       />
 
       {Number(record.status) === 2 && (
@@ -100,7 +91,7 @@ export default function HkiDokumenEditView({ role }) {
           defaultOpen={isAddMode}
         />
 
-        <div className="mt-6 flex items-center justify-end gap-3 border-t border-borderMuted pt-4">
+        <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-borderMuted pt-4">
           <Button
             type="button"
             variant="cancel"

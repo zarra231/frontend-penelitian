@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Save } from "lucide-react";
+import { Save } from "lucide-react";
 import PageHeader from "../layout/PageHeader";
 import Card from "../common/Card";
 import Button from "../common/Button";
@@ -53,15 +53,6 @@ export default function EditKependudukanView() {
       <PageHeader
         title="Edit Data Kependudukan"
         subtitle="Perbarui NIK, agama, dan kewarganegaraan"
-        actions={
-          <Button
-            variant="outline"
-            icon={ArrowLeft}
-            onClick={() => navigate(backPath)}
-          >
-            Kembali
-          </Button>
-        }
       />
 
       <Card title="Formulir Kependudukan">
@@ -112,16 +103,16 @@ export default function EditKependudukanView() {
             </FormField>
           </div>
 
-          <div className="flex items-center gap-3 border-t border-borderMuted pt-4">
-            <Button type="submit" variant="primary" icon={Save}>
-              Simpan Perubahan
-            </Button>
+          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-borderMuted pt-4">
             <Button
               type="button"
               variant="cancel"
               onClick={() => navigate(backPath)}
             >
               Batal
+            </Button>
+            <Button type="submit" variant="primary" icon={Save}>
+              Simpan Perubahan
             </Button>
           </div>
         </form>

@@ -12,24 +12,17 @@ import ForbiddenPage from "./pages/ForbiddenPage";
 import AdminDashboardPage from "./pages/admin/DashboardPage";
 import AdminSettingPage from "./pages/admin/SettingPage";
 import AdminMonitoringPenelitianListPage from "./pages/admin/monitoring/PenelitianListPage";
-import AdminMonitoringPenelitianCreatePage from "./pages/admin/monitoring/PenelitianCreatePage";
 import AdminMonitoringPenelitianDetailPage from "./pages/admin/monitoring/PenelitianDetailPage";
-import AdminMonitoringPenelitianEditPage from "./pages/admin/monitoring/PenelitianEditPage";
 import AdminMonitoringPublikasiListPage from "./pages/admin/monitoring/PublikasiListPage";
-import AdminMonitoringPublikasiCreatePage from "./pages/admin/monitoring/PublikasiCreatePage";
 import AdminMonitoringPublikasiDetailPage from "./pages/admin/monitoring/PublikasiDetailPage";
-import AdminMonitoringPublikasiEditPage from "./pages/admin/monitoring/PublikasiEditPage";
 import AdminMonitoringHkiListPage from "./pages/admin/monitoring/HkiListPage";
-import AdminMonitoringHkiCreatePage from "./pages/admin/monitoring/HkiCreatePage";
 import AdminMonitoringHkiDetailPage from "./pages/admin/monitoring/HkiDetailPage";
-import AdminMonitoringHkiEditPage from "./pages/admin/monitoring/HkiEditPage";
 import MasterKelompokBidangPage from "./pages/admin/master/KelompokBidangPage";
 import MasterSkimKegiatanPage from "./pages/admin/master/SkimKegiatanPage";
 import MasterJenisDokumenPage from "./pages/admin/master/JenisDokumenPage";
 import MasterKategoriPublikasiPage from "./pages/admin/master/KategoriPublikasiPage";
 import MasterKategoriHkiPage from "./pages/admin/master/KategoriHkiPage";
 import ManajemenPenggunaPage from "./pages/admin/sistem/ManajemenPenggunaPage";
-import ManajemenModulPage from "./pages/admin/sistem/ManajemenModulPage";
 import DynamicModulePage from "./pages/admin/sistem/DynamicModulePage";
 import AdminProfilPage from "./pages/admin/profil/ProfilPage";
 import AdminEditProfilPage from "./pages/admin/profil/EditProfilPage";
@@ -124,14 +117,14 @@ export default function App() {
                 <Route index element={<Navigate to="dashboard" replace />} />
                 <Route path="dashboard" element={<AdminDashboardPage />} />
 
-                {/* Monitoring & Manajemen Data Admin */}
+                {/* Monitoring & Detail Data Admin (Hanya Detail) */}
                 <Route
                   path="pelaksanaan-penelitian/penelitian"
                   element={<AdminMonitoringPenelitianListPage />}
                 />
                 <Route
                   path="pelaksanaan-penelitian/penelitian/create"
-                  element={<AdminMonitoringPenelitianCreatePage />}
+                  element={<Navigate to="/403" replace />}
                 />
                 <Route
                   path="pelaksanaan-penelitian/penelitian/detail/:id"
@@ -139,7 +132,7 @@ export default function App() {
                 />
                 <Route
                   path="pelaksanaan-penelitian/penelitian/edit/:id"
-                  element={<AdminMonitoringPenelitianEditPage />}
+                  element={<Navigate to="/403" replace />}
                 />
                 <Route
                   path="pelaksanaan-penelitian/publikasi-karya"
@@ -147,7 +140,7 @@ export default function App() {
                 />
                 <Route
                   path="pelaksanaan-penelitian/publikasi-karya/create"
-                  element={<AdminMonitoringPublikasiCreatePage />}
+                  element={<Navigate to="/403" replace />}
                 />
                 <Route
                   path="pelaksanaan-penelitian/publikasi-karya/detail/:id"
@@ -155,7 +148,7 @@ export default function App() {
                 />
                 <Route
                   path="pelaksanaan-penelitian/publikasi-karya/edit/:id"
-                  element={<AdminMonitoringPublikasiEditPage />}
+                  element={<Navigate to="/403" replace />}
                 />
                 <Route
                   path="pelaksanaan-penelitian/hki"
@@ -163,7 +156,7 @@ export default function App() {
                 />
                 <Route
                   path="pelaksanaan-penelitian/hki/create"
-                  element={<AdminMonitoringHkiCreatePage />}
+                  element={<Navigate to="/403" replace />}
                 />
                 <Route
                   path="pelaksanaan-penelitian/hki/detail/:id"
@@ -171,7 +164,7 @@ export default function App() {
                 />
                 <Route
                   path="pelaksanaan-penelitian/hki/edit/:id"
-                  element={<AdminMonitoringHkiEditPage />}
+                  element={<Navigate to="/403" replace />}
                 />
                 <Route
                   path="pelaksanaan-penelitian/:slug"
@@ -200,14 +193,19 @@ export default function App() {
                   element={<MasterKategoriHkiPage />}
                 />
 
-                {/* Manajemen Sistem */}
+                {/* Manajemen Pengguna */}
                 <Route
                   path="manajemen-sistem/manajemen-pengguna"
                   element={<ManajemenPenggunaPage />}
                 />
                 <Route
                   path="manajemen-sistem/manajemen-modul"
-                  element={<ManajemenModulPage />}
+                  element={
+                    <Navigate
+                      to="/admin/manajemen-sistem/manajemen-pengguna"
+                      replace
+                    />
+                  }
                 />
 
                 <Route path="profil" element={<AdminProfilPage />} />
@@ -262,6 +260,28 @@ export default function App() {
                 <Route
                   path="pelaksanaan-penelitian/:slug"
                   element={<DynamicModulePage />}
+                />
+
+                {/* Master Penelitian & Kategori (Akses Penuh Reviewer) */}
+                <Route
+                  path="master-penelitian/kelompok-bidang"
+                  element={<MasterKelompokBidangPage />}
+                />
+                <Route
+                  path="master-penelitian/skim-kegiatan"
+                  element={<MasterSkimKegiatanPage />}
+                />
+                <Route
+                  path="master-penelitian/jenis-dokumen"
+                  element={<MasterJenisDokumenPage />}
+                />
+                <Route
+                  path="master-penelitian/kategori-publikasi"
+                  element={<MasterKategoriPublikasiPage />}
+                />
+                <Route
+                  path="master-penelitian/kategori-hki"
+                  element={<MasterKategoriHkiPage />}
                 />
 
                 <Route path="profil" element={<ReviewerProfilPage />} />

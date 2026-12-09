@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Info, Save } from "lucide-react";
+import { Info, Save } from "lucide-react";
 import PageHeader from "../../layout/PageHeader";
 import Card from "../../common/Card";
 import Button from "../../common/Button";
@@ -370,15 +370,6 @@ export default function PublikasiForm({ role, mode = "create" }) {
       <PageHeader
         title={isEdit ? "Revisi Publikasi Karya" : "Tambah Publikasi Karya"}
         subtitle="Catat publikasi jurnal ilmiah, prosiding, buku referensi, maupun book chapter"
-        actions={
-          <Button
-            variant="outline"
-            icon={ArrowLeft}
-            onClick={() => navigate(isEdit ? `${base}/detail/${id}` : base)}
-          >
-            Kembali
-          </Button>
-        }
       />
 
       {isEdit && existingRecord?.status === 2 && (

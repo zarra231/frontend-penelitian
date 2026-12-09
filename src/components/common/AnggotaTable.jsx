@@ -231,26 +231,26 @@ export default function AnggotaTable({
 
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs sm:text-sm">
-            <thead className="border-b border-borderSoft bg-tableHeader text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+            <thead className="border-b border-borderSoft bg-tableHeader text-xs font-bold uppercase tracking-wider text-slate-800">
               <tr>
-                <th className="min-w-[240px] px-3.5 py-2.5">Nama</th>
+                <th className="min-w-[240px] px-3.5 py-2.5 font-bold">Nama</th>
                 {isAuthorMode && (
-                  <th className="w-24 px-3.5 py-2.5">Urutan</th>
+                  <th className="w-24 px-3.5 py-2.5 font-bold">Urutan</th>
                 )}
                 {isAuthorMode && (
-                  <th className="min-w-[200px] px-3.5 py-2.5">Afiliasi</th>
+                  <th className="min-w-[200px] px-3.5 py-2.5 font-bold">Afiliasi</th>
                 )}
-                <th className="min-w-[170px] px-3.5 py-2.5">Peran</th>
+                <th className="min-w-[170px] px-3.5 py-2.5 font-bold">Peran</th>
                 {isAuthorMode && (
-                  <th className="w-32 px-3.5 py-2.5 text-center">
+                  <th className="w-32 px-3.5 py-2.5 text-center font-bold">
                     Corresponding
                   </th>
                 )}
                 {!isAuthorMode && (
-                  <th className="w-28 px-3.5 py-2.5">Status</th>
+                  <th className="w-28 px-3.5 py-2.5 font-bold">Status</th>
                 )}
                 {!readOnly && (
-                  <th className="w-20 px-3.5 py-2.5 text-right">Aksi</th>
+                  <th className="w-20 px-3.5 py-2.5 text-right font-bold">Aksi</th>
                 )}
               </tr>
             </thead>
@@ -507,28 +507,28 @@ export default function AnggotaTable({
 
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs sm:text-sm">
-            <thead className="border-b border-borderSoft bg-tableHeader text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+            <thead className="border-b border-borderSoft bg-tableHeader text-xs font-bold uppercase tracking-wider text-slate-800">
               <tr>
-                <th className="min-w-[260px] px-3.5 py-2.5">
+                <th className="min-w-[260px] px-3.5 py-2.5 font-bold">
                   Nama Kolaborator External
                 </th>
                 {isAuthorMode && (
-                  <th className="w-24 px-3.5 py-2.5">Urutan</th>
+                  <th className="w-24 px-3.5 py-2.5 font-bold">Urutan</th>
                 )}
-                <th className="min-w-[200px] px-3.5 py-2.5">
+                <th className="min-w-[200px] px-3.5 py-2.5 font-bold">
                   Afiliasi / Instansi
                 </th>
-                <th className="min-w-[170px] px-3.5 py-2.5">Peran</th>
+                <th className="min-w-[170px] px-3.5 py-2.5 font-bold">Peran</th>
                 {isAuthorMode && (
-                  <th className="w-32 px-3.5 py-2.5 text-center">
+                  <th className="w-32 px-3.5 py-2.5 text-center font-bold">
                     Corresponding
                   </th>
                 )}
                 {!isAuthorMode && (
-                  <th className="w-28 px-3.5 py-2.5">Status</th>
+                  <th className="w-28 px-3.5 py-2.5 font-bold">Status</th>
                 )}
                 {!readOnly && (
-                  <th className="w-20 px-3.5 py-2.5 text-right">Aksi</th>
+                  <th className="w-20 px-3.5 py-2.5 text-right font-bold">Aksi</th>
                 )}
               </tr>
             </thead>

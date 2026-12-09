@@ -106,7 +106,7 @@ export default function Sidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex flex-col bg-gradient-to-b from-[#0F2A56] to-[#0A1D3D] text-white shadow-sidebar transition-all duration-200 ${collapsed ? "lg:w-20" : "lg:w-72"
+        className={`fixed inset-y-0 left-0 z-40 flex flex-col bg-gradient-to-b from-[#1D4ED8] via-[#173E96] to-[#112F73] text-white shadow-sidebar transition-all duration-200 ${collapsed ? "lg:w-20" : "lg:w-72"
           } ${mobileOpen ? "w-72 translate-x-0" : "-translate-x-full lg:translate-x-0"
           }`}
       >
@@ -180,8 +180,8 @@ export default function Sidebar({
                     onClick={() => toggleGroup(item)}
                     title={collapsed ? item.label : undefined}
                     className={`group relative flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-colors ${isChildActive
-                        ? "bg-white/10 font-semibold text-white"
-                        : "text-blue-100/80 hover:bg-white/10 hover:text-white"
+                        ? "bg-white/15 font-semibold text-white"
+                        : "text-blue-100/85 hover:bg-white/15 hover:text-white"
                       } ${collapsed ? "lg:justify-center lg:px-2" : ""}`}
                   >
                     {isChildActive && (
@@ -219,8 +219,8 @@ export default function Sidebar({
                             onClick={onCloseMobile}
                             className={({ isActive }) =>
                               `relative flex items-center rounded-xl px-3 py-2 text-[13px] transition-colors ${isActive
-                                ? "bg-white/10 font-semibold text-white"
-                                : "text-blue-100/75 hover:bg-white/10 hover:text-white"
+                                ? "bg-white/15 font-semibold text-white"
+                                : "text-blue-100/80 hover:bg-white/15 hover:text-white"
                               }`
                             }
                           >
@@ -255,8 +255,8 @@ export default function Sidebar({
                 title={collapsed ? item.label : undefined}
                 className={({ isActive }) =>
                   `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${isActive
-                    ? "bg-white/10 font-semibold text-white"
-                    : "text-blue-100/80 hover:bg-white/10 hover:text-white"
+                    ? "bg-white/15 font-semibold text-white"
+                    : "text-blue-100/85 hover:bg-white/15 hover:text-white"
                   } ${collapsed ? "lg:justify-center lg:px-2" : ""}`
                 }
               >

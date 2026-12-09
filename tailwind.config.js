@@ -8,28 +8,28 @@ module.exports = {
     extend: {
       colors: {
         navy: {
-          DEFAULT: "#0F2A56",
-          dark: "#0A1D3D",
+          DEFAULT: "#143B82",
+          dark: "#0F2D66",
         },
         royal: {
-          DEFAULT: "#1D4ED8",
-          dark: "#1E40AF",
-          soft: "#EBF2FC",
+          DEFAULT: "#2563EB",
+          dark: "#1D4ED8",
+          soft: "#EFF6FF",
         },
         ocean: {
-          DEFAULT: "#2563EB",
-          light: "#3B82F6",
+          DEFAULT: "#3B82F6",
+          light: "#60A5FA",
         },
         gold: {
           uika: "#D4A24C",
           soft: "#F5E6C4",
         },
-        iceCanvas: "#F0F5FC",
-        softBlue: "#EBF2FC",
-        tableHeader: "#EBF2FC",
-        rowHover: "#F6F9FE",
-        borderSoft: "#D6E3F3",
-        borderMuted: "#E2ECF8",
+        iceCanvas: "#F4F8FF",
+        softBlue: "#EDF4FF",
+        tableHeader: "#EDF4FF",
+        rowHover: "#F7FAFF",
+        borderSoft: "#DCE8FA",
+        borderMuted: "#E8F0FC",
         inputBorder: "#CBD5E1",
         success: {
           DEFAULT: "#15803D",
@@ -51,8 +51,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
+        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "IBM Plex Mono", "monospace"],
       },
       boxShadow: {
         sidebar: "0 8px 24px -6px rgba(10, 29, 61, 0.28)",

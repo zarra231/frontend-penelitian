@@ -53,20 +53,11 @@ export default function KepangkatanDetailView() {
         title="Detail Riwayat Kepangkatan"
         subtitle={`${item.pangkat} (${item.golongan_ruang})`}
         actions={
-          <>
-            <Button
-              variant="outline"
-              icon={ArrowLeft}
-              onClick={() => navigate(backPath)}
-            >
-              Kembali
+          <Link to={`/dosen/profil/kepangkatan/edit/${item.id}`}>
+            <Button variant="primary" icon={Pencil}>
+              Edit Data
             </Button>
-            <Link to={`/dosen/profil/kepangkatan/edit/${item.id}`}>
-              <Button variant="primary" icon={Pencil}>
-                Edit Data
-              </Button>
-            </Link>
-          </>
+          </Link>
         }
       />
 

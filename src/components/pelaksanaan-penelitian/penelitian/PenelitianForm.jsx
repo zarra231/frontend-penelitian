@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Save } from "lucide-react";
+import { Save } from "lucide-react";
 import PageHeader from "../../layout/PageHeader";
 import Card from "../../common/Card";
 import Button from "../../common/Button";
@@ -215,15 +215,6 @@ export default function PenelitianForm({ role, mode = "create" }) {
       <PageHeader
         title={isEdit ? "Revisi Data Penelitian" : "Tambah Usulan Penelitian"}
         subtitle="Lengkapi identitas kegiatan penelitian, pendanaan, dokumen SK/proposal, dan tim pelaksana"
-        actions={
-          <Button
-            variant="outline"
-            icon={ArrowLeft}
-            onClick={() => navigate(isEdit ? `${base}/detail/${id}` : base)}
-          >
-            Kembali
-          </Button>
-        }
       />
 
       {isEdit && existingRecord?.status === 2 && (

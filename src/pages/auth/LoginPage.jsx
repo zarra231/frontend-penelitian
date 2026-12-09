@@ -72,7 +72,7 @@ export default function LoginPage() {
         alt="Latar Kampus UIKA Bogor"
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0A1D3D]/85 via-[#0F2A56]/78 to-[#1D4ED8]/70" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#12357A]/80 via-[#1D4ED8]/70 to-[#3B82F6]/60" />
 
       {/* Floating Split-Screen Card dengan Outline Hint Gold */}
       <div className="relative z-10 grid w-full max-w-5xl grid-cols-1 overflow-hidden rounded-3xl border border-[#D4A24C]/80 shadow-2xl ring-1 ring-[#D4A24C]/35 lg:grid-cols-12">
@@ -83,7 +83,7 @@ export default function LoginPage() {
             alt="Civitas Akademika UIKA Bogor"
             className="absolute inset-0 h-full w-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A1D3D]/95 via-[#0F2A56]/45 to-[#0F2A56]/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#123378]/92 via-[#19459C]/45 to-[#2563EB]/20" />
 
           {/* Header Logo dengan Outline Hint Gold tanpa background putih */}
           <div className="relative z-10 flex items-center gap-3.5">
@@ -126,7 +126,7 @@ export default function LoginPage() {
               {PILL_FEATURES.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-white/25 bg-[#0F2A56]/70 px-3 py-1 text-xs font-semibold text-white/95 backdrop-blur-sm"
+                  className="rounded-full border border-white/25 bg-[#153E8A]/70 px-3 py-1 text-xs font-semibold text-white/95 backdrop-blur-sm"
                 >
                   {item}
                 </span>

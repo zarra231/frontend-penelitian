@@ -59,8 +59,8 @@ export function getRecordPermissions(record, user) {
   const isEditableStatus =
     statusNum === STATUS_PENGAJUAN.PROSES ||
     statusNum === STATUS_PENGAJUAN.DITOLAK;
-  const canEdit = isAdmin || (isEditableStatus && (isPengirim || isCorresponding));
-  const canDelete = isAdmin || (isEditableStatus && isPengirim);
+  const canEdit = !isAdmin && isEditableStatus && (isPengirim || isCorresponding);
+  const canDelete = !isAdmin && isEditableStatus && isPengirim;
 
   let accessRoleLabel = "Anggota";
   if (isPengirim) {

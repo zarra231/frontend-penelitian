@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Save, Trash2 } from "lucide-react";
+import { Save, Trash2 } from "lucide-react";
 import PageHeader from "../layout/PageHeader";
 import Card from "../common/Card";
 import Button from "../common/Button";
@@ -98,15 +98,6 @@ export default function EditLainyaView() {
           isMahasiswa
             ? "Perbarui pekerjaan, alamat pekerjaan, tanda tangan digital (TTD), dan foto sebagai narasumber"
             : "Unggah tanda tangan digital (TTD) dan foto sebagai narasumber"
-        }
-        actions={
-          <Button
-            variant="outline"
-            icon={ArrowLeft}
-            onClick={() => navigate(backPath)}
-          >
-            Kembali
-          </Button>
         }
       />
 
@@ -249,16 +240,16 @@ export default function EditLainyaView() {
             </FormField>
           </div>
 
-          <div className="flex items-center gap-3 border-t border-borderMuted pt-4">
-            <Button type="submit" variant="primary" icon={Save}>
-              Simpan Perubahan
-            </Button>
+          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-borderMuted pt-4">
             <Button
               type="button"
               variant="cancel"
               onClick={() => navigate(backPath)}
             >
               Batal
+            </Button>
+            <Button type="submit" variant="primary" icon={Save}>
+              Simpan Perubahan
             </Button>
           </div>
         </form>
